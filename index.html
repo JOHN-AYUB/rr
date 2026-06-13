@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rolls Royce Estate - The Pinnacle of Luxury Living. A world-class private members club and ultra-luxury lifestyle destination.">
+    <title>Rolls Royce Estate | The Pinnacle of Luxury Living</title>
+    
+    <!-- Google Fonts for Luxury Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           1. CORE VARIABLES & RESET
+           ========================================= */
+        :root {
+            --color-bg-obsidian: #050505;
+            --color-bg-navy: #0a0f1e;
+            --color-gold: #d4af37;
+            --color-gold-light: #f3e5ab;
+            --color-gold-dark: #aa8c2c;
+            --color-white: #f5f5f5;
+            --color-grey: #888888;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --transition-slow: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            --transition-med: 0.4s ease;
+            --container-width: 1400px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--color-bg-obsidian);
+            color: var(--color-white);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg-obsidian);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-gold-dark);
+            border-radius: 4px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-med);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* =========================================
+           2. TYPOGRAPHY & UTILITIES
+           ========================================= */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: var(--color-white);
+        }
+
+        .text-gold {
+            color: var(--color-gold);
+            background: linear-gradient(to right, var(--color-gold-dark), var(--color-gold), var(--color-gold-light), var(--color-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-med);
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: var(--color-gold);
+            color: var(--color-bg-obsidian);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: var(--color-white);
+            transition: var(--transition-slow);
+            z-index: -1;
+        }
+
+        .btn-primary:hover::before {
+            width: 100%;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--color-gold);
+            color: var(--color-gold);
+        }
+
+        .btn-outline:hover {
+            background: var(--color-gold);
+            color: var(--color-bg-obsidian);
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           3. HEADER & NAVIGATION
+           ========================================= */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition-med);
+        }
+
+        /* Utility Bar */
+        .top-utility-bar {
+            background: var(--color-bg-navy);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 10px 0;
+            font-size: 0.75rem;
+            color: var(--color-grey);
+        }
+
+        .utility-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .utility-left, .utility-right {
+            display: flex;
+            gap: 20px;
+        }
+
+        .utility-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+
+        .utility-link:hover {
+            color: var(--color-gold);
+        }
+
+        .divider {
+            width: 1px;
+            height: 12px;
+            background: var(--color-grey);
+            opacity: 0.3;
+        }
+
+        /* Main Nav */
+        .main-nav {
+            padding: 20px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--color-white);
+            line-height: 1;
+        }
+
+        .tagline {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-gold);
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            padding: 10px 0;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--color-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-item:hover .nav-link::after {
+            width: 100%;
+        }
+
+        /* Dropdown Menu */
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(10, 15, 30, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            min-width: 260px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            padding: 20px 0;
+            z-index: 100;
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown li a {
+            display: block;
+            padding: 10px 30px;
+            font-size: 0.85rem;
+            color: #ccc;
+            transition: 0.3s;
+        }
+
+        .dropdown li a:hover {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--color-gold);
+            padding-left: 40px;
+        }
+
+        /* Header CTAs */
+        .header-cta {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            width: 30px;
+            height: 20px;
+            position: relative;
+            z-index: 1100;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: var(--color-gold);
+            position: absolute;
+            transition: all 0.4s ease;
+        }
+
+        .hamburger span:nth-child(1) { top: 0; }
+        .hamburger span:nth-child(2) { top: 9px; width: 70%; right: 0; }
+        .hamburger span:nth-child(3) { top: 18px; }
+
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg); top: 9px; }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg); top: 9px; width: 100%; right: 0; }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--color-bg-obsidian);
+            z-index: 1050;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.5s ease;
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu a {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin: 15px 0;
+            color: var(--color-white);
+        }
+
+        .mobile-menu a:hover {
+            color: var(--color-gold);
+        }
+
+        /* =========================================
+           4. HERO SECTION
+           ========================================= */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Cinematic Background Simulation */
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://picsum.photos/seed/royalestatehero/1920/1080') no-repeat center center/cover;
+            z-index: -2;
+            animation: kenburns 20s infinite alternate;
+        }
+
+        @keyframes kenburns {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(5,5,5,0.3), rgba(5,5,5,0.8));
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--color-gold);
+            margin-bottom: 20px;
+            display: block;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 0.5s;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 0.8s;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: #ddd;
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 1.1s;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 1.4s;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scroll Down Indicator */
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--color-white);
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-10px) translateX(-50%); }
+            60% { transform: translateY(-5px) translateX(-50%); }
+        }
+
+        /* =========================================
+           5. TRUST INDICATORS
+           ========================================= */
+        .trust-indicators {
+            background: var(--color-bg-navy);
+            padding: 60px 0;
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--color-gold);
+            margin-bottom: 5px;
+            font-family: var(--font-heading);
+        }
+
+        .stat-item p {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-grey);
+        }
+
+        /* =========================================
+           6. SECTION 1: GLOBAL STANDARD
+           ========================================= */
+        .split-section {
+            display: flex;
+            flex-wrap: wrap;
+            min-height: 80vh;
+        }
+
+        .split-image, .split-content {
+            flex: 1;
+            min-width: 350px;
+        }
+
+        .split-image {
+            background: url('https://picsum.photos/seed/architecture/900/1200') no-repeat center center/cover;
+            position: relative;
+        }
+
+        .split-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(5,5,5,0.2);
+        }
+
+        .split-content {
+            background: linear-gradient(135deg, var(--color-bg-obsidian), var(--color-bg-navy));
+            display: flex;
+            align-items: center;
+            padding: 100px 60px;
+        }
+
+        .content-box h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .content-box p {
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        /* =========================================
+           7. SECTION 2: EXPLORE MAP
+           ========================================= */
+        .map-section {
+            background: var(--color-bg-obsidian);
+            position: relative;
+            text-align: center;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .section-header .line {
+            width: 80px;
+            height: 2px;
+            background: var(--color-gold);
+            margin: 0 auto;
+        }
+
+        /* Interactive CSS Map Representation */
+        .estate-map-container {
+            position: relative;
+            max-width: 1000px;
+            height: 600px;
+            margin: 0 auto;
+            background: url('https://picsum.photos/seed/maptexture/1000/600') center/cover;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            border-radius: 4px;
+        }
+
+        .map-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(5, 5, 5, 0.6);
+        }
+
+        .map-pin {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--color-gold);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--color-gold);
+            transition: transform 0.3s;
+            z-index: 10;
+        }
+
+        .map-pin:hover {
+            transform: scale(1.5);
+            background: var(--color-white);
+        }
+
+        .map-tooltip {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.9);
+            border: 1px solid var(--color-gold);
+            padding: 10px 20px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: 0.3s;
+            pointer-events: none;
+        }
+
+        .map-pin:hover .map-tooltip {
+            opacity: 1;
+            bottom: 40px;
+        }
+
+        /* Pin Positions (Arbitrary for demo) */
+        .pin-1 { top: 20%; left: 30%; } /* Mansions */
+        .pin-2 { top: 50%; left: 60%; } /* Waterfront */
+        .pin-3 { top: 30%; left: 70%; } /* Sky */
+        .pin-4 { top: 70%; left: 20%; } /* Business */
+        .pin-5 { top: 80%; left: 50%; } /* Marina */
+        .pin-6 { top: 40%; left: 40%; } /* Golf */
+        .pin-7 { top: 60%; left: 75%; } /* Culture */
+
+        /* =========================================
+           8. SIGNATURE RESIDENCES
+           ========================================= */
+        .residences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .residence-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            transition: var(--transition-slow);
+            group: 1;
+        }
+
+        .residence-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-gold-dark);
+        }
+
+        .card-img {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .residence-card:hover .card-img img {
+            transform: scale(1.1);
+        }
+
+        .card-details {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .card-details h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .card-details p {
+            color: var(--color-grey);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .card-link {
+            color: var(--color-gold);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        /* =========================================
+           9. AMENITIES (ICON GRID)
+           ========================================= */
+        .amenities-section {
+            background: var(--color-bg-navy);
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .amenity-item {
+            background: rgba(255,255,255,0.02);
+            padding: 40px 20px;
+            text-align: center;
+            border: 1px solid transparent;
+            transition: 0.3s;
+        }
+
+        .amenity-item:hover {
+            background: rgba(212, 175, 55, 0.05);
+            border-color: var(--color-gold);
+        }
+
+        .amenity-icon {
+            font-size: 2.5rem;
+            color: var(--color-gold);
+            margin-bottom: 20px;
+        }
+
+        .amenity-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .amenity-item p {
+            font-size: 0.85rem;
+            color: var(--color-grey);
+        }
+
+        /* =========================================
+           10. LIFESTYLE CAROUSEL
+           ========================================= */
+        .lifestyle-carousel-container {
+            position: relative;
+            overflow: hidden;
+            padding: 40px 0;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding-bottom: 20px;
+            /* Hide Scrollbar */
+            scrollbar-width: none; 
+            -ms-overflow-style: none;
+        }
+
+        .carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel-item {
+            min-width: 350px;
+            height: 500px;
+            position: relative;
+            flex-shrink: 0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .nav-arrow {
+            background: transparent;
+            border: 1px solid var(--color-gold);
+            color: var(--color-gold);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nav-arrow:hover {
+            background: var(--color-gold);
+            color: var(--color-bg-obsidian);
+        }
+
+        /* =========================================
+           11. SECURITY & SUSTAINABILITY
+           ========================================= */
+        .security-section {
+            background: url('https://picsum.photos/seed/security/1920/800') center/cover;
+            position: relative;
+            background-attachment: fixed; /* Parallax */
+        }
+
+        .dark-overlay {
+            background: rgba(5,5,5,0.85);
+            padding: 120px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-box {
+            text-align: center;
+        }
+
+        .feature-box i {
+            font-size: 2rem;
+            color: var(--color-white);
+            margin-bottom: 15px;
+            border: 1px solid var(--color-gold);
+            padding: 20px;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        /* Sustainability */
+        .sust-section {
+            background: var(--color-bg-obsidian);
+        }
+        
+        .sust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .sust-card {
+            background: var(--color-bg-navy);
+            padding: 40px;
+            border-left: 3px solid var(--color-gold);
+        }
+
+        /* =========================================
+           12. TESTIMONIALS
+           ========================================= */
+        .testimonials-section {
+            background: #080808;
+            text-align: center;
+        }
+
+        .quote-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quote-card {
+            position: absolute;
+            opacity: 0;
+            transition: 1s ease;
+            transform: scale(0.9);
+        }
+
+        .quote-card.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .quote-text {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--color-white);
+        }
+
+        .quote-author {
+            color: var(--color-gold);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* =========================================
+           13. INVESTMENT & LOCATIONS
+           ========================================= */
+        .investment-panel {
+            background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+            padding: 80px;
+            text-align: center;
+            border-top: 2px solid var(--color-gold);
+            border-bottom: 2px solid var(--color-gold);
+        }
+
+        .global-locations-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .location-item {
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .location-item h4 {
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+
+        .location-item:hover h4 {
+            color: var(--color-gold);
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--color-grey);
+            border-radius: 50%;
+            margin: 10px auto 0;
+        }
+
+        .location-item:hover .dot {
+            background: var(--color-gold);
+            box-shadow: 0 0 10px var(--color-gold);
+        }
+
+        /* =========================================
+           14. FINAL CTA
+           ========================================= */
+        .final-cta {
+            background: url('https://picsum.photos/seed/nightluxury/1920/1080') center/cover;
+            background-attachment: fixed;
+            position: relative;
+            padding: 150px 0;
+            text-align: center;
+        }
+
+        .final-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-content h2 {
+            font-size: 4rem;
+            margin-bottom: 30px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        /* =========================================
+           15. FOOTER
+           ========================================= */
+        footer {
+            background: #020202;
+            padding: 100px 0 30px;
+            border-top: 1px solid #111;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .footer-col h5 {
+            color: var(--color-white);
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: var(--color-grey);
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--color-gold);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            transition: 0.3s;
+        }
+
+        .social-icon:hover {
+            background: var(--color-gold);
+            border-color: var(--color-gold);
+            color: var(--color-bg-obsidian);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #111;
+            padding-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-bottom p {
+            color: #555;
+            font-size: 0.8rem;
+        }
+
+        .legal-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .legal-links a {
+            color: #555;
+            font-size: 0.8rem;
+        }
+        
+        .legal-links a:hover {
+            color: var(--color-gold);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--color-gold);
+            color: var(--color-bg-obsidian);
+            padding: 15px 25px;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transform: translateY(100px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 2000;
+            font-weight: 600;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           16. RESPONSIVE MEDIA QUERIES
+           ========================================= */
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 3rem; }
+            .nav-links { display: none; } /* Switch to hamburger */
+            .hamburger { display: block; }
+            .header-cta { display: none; }
+            .split-content { padding: 50px 30px; }
+        }
+
+        @media (max-width: 768px) {
+            .top-utility-bar { display: none; }
+            .hero-title { font-size: 2.2rem; }
+            .hero-subtitle { font-size: 0.8rem; }
+            .section-padding { padding: 60px 0; }
+            .content-box h2 { font-size: 2rem; }
+            .investment-panel { padding: 40px 20px; }
+            .final-cta h2 { font-size: 2.5rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+            .estate-map-container { height: 400px; }
+            .cta-buttons { flex-direction: column; }
+            .btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <!-- Top Utility Bar -->
+        <div class="top-utility-bar">
+            <div class="container utility-content">
+                <div class="utility-left">
+                    <a href="#" class="utility-link"><i class="fas fa-concierge-bell"></i> Private Client Services</a>
+                    <span class="divider"></span>
+                    <a href="#" class="utility-link"><i class="fas fa-globe"></i> Global Sales Offices</a>
+                    <span class="divider"></span>
+                    <a href="#" class="utility-link"><i class="fas fa-chart-line"></i> Investor Relations</a>
+                </div>
+                <div class="utility-right">
+                    <a href="#" class="utility-link">EN <i class="fas fa-chevron-down"></i></a>
+                    <span class="divider"></span>
+                    <a href="#" class="utility-link">USD <i class="fas fa-chevron-down"></i></a>
+                    <span class="divider"></span>
+                    <a href="#" class="utility-link">Resident Portal</a>
+                    <span class="divider"></span>
+                    <a href="#" class="utility-link">Contact Concierge</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav">
+            <div class="container nav-container">
+                <!-- Hamburger Trigger -->
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <!-- Logo -->
+                <a href="#" class="logo-area">
+                    <span class="logo-text">ROLLS ROYCE ESTATE</span>
+                    <span class="tagline">The Pinnacle of Luxury Living</span>
+                </a>
+
+                <!-- Desktop Links -->
+                <ul class="nav-links">
+                    <li class="nav-item">
+                        <a href="#hero" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#estate" class="nav-link">The Estate <i class="fas fa-chevron-down" style="font-size: 0.7em;"></i></a>
+                        <ul class="dropdown">
+                            <li><a href="#">Vision</a></li>
+                            <li><a href="#">Master Plan</a></li>
+                            <li><a href="#">Estate Overview</a></li>
+                            <li><a href="#">Sustainability</a></li>
+                            <li><a href="#">Future Development</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#residences" class="nav-link">Residences <i class="fas fa-chevron-down" style="font-size: 0.7em;"></i></a>
+                        <ul class="dropdown">
+                            <li><a href="#">Signature Mansions</a></li>
+                            <li><a href="#">Waterfront Villas</a></li>
+                            <li><a href="#">Sky Residences</a></li>
+                            <li><a href="#">Penthouse Collection</a></li>
+                            <li><a href="#">Private Compounds</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#lifestyle" class="nav-link">Lifestyle <i class="fas fa-chevron-down" style="font-size: 0.7em;"></i></a>
+                        <ul class="dropdown">
+                            <li><a href="#">Wellness</a></li>
+                            <li><a href="#">Private Clubs</a></li>
+                            <li><a href="#">Fine Dining</a></li>
+                            <li><a href="#">Entertainment</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#amenities" class="nav-link">Experiences</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#investment" class="nav-link">Investment</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#contact" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+
+                <!-- Header Buttons -->
+                <div class="header-cta">
+                    <button class="btn btn-outline" onclick="showToast('Brochure request sent to your email.')">Request Brochure</button>
+                    <button class="btn btn-primary" onclick="showToast('Concierge will contact you shortly.')">Schedule Tour</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#hero" class="mobile-link">Home</a>
+        <a href="#estate" class="mobile-link">The Estate</a>
+        <a href="#residences" class="mobile-link">Residences</a>
+        <a href="#lifestyle" class="mobile-link">Lifestyle</a>
+        <a href="#amenities" class="mobile-link">Amenities</a>
+        <a href="#investment" class="mobile-link">Investment</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+        <div style="margin-top: 30px;">
+            <button class="btn btn-primary" onclick="showToast('Concierge will contact you shortly.')">Schedule Tour</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-subtitle">Welcome to Rolls Royce Estate</span>
+            <h1 class="hero-title">The World's Most <span class="text-gold">Prestigious</span> Living Destination</h1>
+            <p class="hero-desc">Where timeless elegance, visionary architecture, exceptional privacy, and unparalleled luxury unite to create a lifestyle beyond imagination.</p>
+            <div class="hero-buttons">
+                <a href="#estate" class="btn btn-primary">Explore The Estate</a>
+                <button class="btn btn-outline" onclick="showToast('Private Consultation Booked.')">Book Private Consultation</button>
+            </div>
+        </div>
+        <div class="scroll-down">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Trust Indicators -->
+    <section class="trust-indicators">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item reveal">
+                    <h3 data-target="50">0</h3>
+                    <p>Billion+ Dev. Value</p>
+                </div>
+                <div class="stat-item reveal">
+                    <h3 data-target="500">0</h3>
+                    <p>K+ Residents</p>
+                </div>
+                <div class="stat-item reveal">
+                    <h3 data-target="25">0</h3>
+                    <p>K+ Residences</p>
+                </div>
+                <div class="stat-item reveal">
+                    <h3 data-target="300">0</h3>
+                    <p>World-Class Amenities</p>
+                </div>
+                <div class="stat-item reveal">
+                    <h3 data-target="24">0</h3>
+                    <p>/7 Elite Security</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: Global Standard -->
+    <section class="split-section" id="estate">
+        <div class="split-image"></div>
+        <div class="split-content">
+            <div class="content-box reveal">
+                <span class="text-gold" style="letter-spacing: 2px; font-size: 0.9rem;">A NEW GLOBAL STANDARD</span>
+                <h2>The Highest Expression of Luxury Living</h2>
+                <p>Rolls Royce Estate represents the highest expression of luxury living ever conceived. Every boulevard, residence, park, and experience has been meticulously crafted to deliver excellence without compromise. We haven't just built a city; we have curated a civilization.</p>
+                <button class="btn btn-outline">Our Vision</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Explore Map -->
+    <section class="section-padding map-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="text-gold" style="letter-spacing: 2px; font-size: 0.9rem;">MASTER PLAN</span>
+                <h2>Explore The Estate</h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="estate-map-container reveal">
+                <div class="map-overlay"></div>
+                
+                <!-- Interactive Pins -->
+                <div class="map-pin pin-1">
+                    <div class="map-tooltip">Royal Mansions District</div>
+                </div>
+                <div class="map-pin pin-2">
+                    <div class="map-tooltip">Waterfront District</div>
+                </div>
+                <div class="map-pin pin-3">
+                    <div class="map-tooltip">Sky Residences</div>
+                </div>
+                <div class="map-pin pin-4">
+                    <div class="map-tooltip">Executive District</div>
+                </div>
+                <div class="map-pin pin-5">
+                    <div class="map-tooltip">Marina District</div>
+                </div>
+                <div class="map-pin pin-6">
+                    <div class="map-tooltip">Golf Resort District</div>
+                </div>
+                <div class="map-pin pin-7">
+                    <div class="map-tooltip">Cultural District</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Residences -->
+    <section class="section-padding" id="residences" style="background: #080808;">
+        <div class="container">
+            <div class="section-header reveal" style="text-align: center;">
+                <span class="text-gold" style="letter-spacing: 2px; font-size: 0.9rem;">SIGNATURE COLLECTION</span>
+                <h2>Find Your Sanctuary</h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="residences-grid">
+                <!-- Card 1 -->
+                <div class="residence-card reveal">
+                    <div class="card-img">
+                        <img src="https://picsum.photos/seed/mansion1/600/400" alt="Billionaire Mansion">
+                    </div>
+                    <div class="card-details">
+                        <h3>Billionaire Mansions</h3>
+                        <p>Private compounds designed for global elites. Maximum privacy, expansive grounds.</p>
+                        <a href="#" class="card-link">View Details</a>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="residence-card reveal">
+                    <div class="card-img">
+                        <img src="https://picsum.photos/seed/villa/600/400" alt="Waterfront Villa">
+                    </div>
+                    <div class="card-details">
+                        <h3>Waterfront Villas</h3>
+                        <p>Resort-inspired living with private marina access and panoramic ocean views.</p>
+                        <a href="#" class="card-link">View Details</a>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="residence-card reveal">
+                    <div class="card-img">
+                        <img src="https://picsum.photos/seed/penthouse/600/400" alt="Sky Penthouse">
+                    </div>
+                    <div class="card-details">
+                        <h3>Sky Penthouses</h3>
+                        <p>Luxury in the clouds. Unrivaled views spanning the entire estate and coastline.</p>
+                        <a href="#" class="card-link">View Details</a>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="residence-card reveal">
+                    <div class="card-img">
+                        <img src="https://picsum.photos/seed/royal/600/400" alt="Royal Estate">
+                    </div>
+                    <div class="card-details">
+                        <h3>Royal Estates</h3>
+                        <p>Custom-built residences featuring heritage architecture and modern smart-living.</p>
+                        <a href="#" class="card-link">View Details</a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 50px;">
+                <button class="btn btn-primary">View All Residences</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Amenities -->
+    <section class="section-padding amenities-section" id="amenities">
+        <div class="container">
+            <div class="section-header reveal" style="text-align: center;">
+                <span class="text-gold" style="letter-spacing: 2px; font-size: 0.9rem;">LIFESTYLE</span>
+                <h2>Extraordinary Amenities</h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="amenities-grid">
+                <div class="amenity-item reveal">
+                    <i class="fas fa-plane amenity-icon"></i>
+                    <h4>Private Airport</h4>
+                    <p>Executive aviation & customs.</p>
+                </div>
+                <div class="amenity-item reveal">
+                    <i class="fas fa-ship amenity-icon"></i>
+                    <h4>Luxury Marina</h4>
+                    <p>World-class yacht facilities.</p>
+                </div>
+                <div class="amenity-item reveal">
+                    <i class="fas fa-user-md amenity-icon"></i>
+                    <h4>Medical Excellence</h4>
+                    <p>Elite healthcare center.</p>
+                </div>
+                <div class="amenity-item reveal">
+                    <i class="fas fa-utensils amenity-icon"></i>
+                    <h4>Fine Dining</h4>
+                    <p>Michelin-standard restaurants.</p>
+                </div>
+                <div class="amenity-item reveal">
+                    <i class="fas fa-shopping-bag amenity-icon"></i>
+                    <h4>Shopping District</h4>
+                    <p>Global luxury brands.</p>
+                </div>
+                <div class="amenity-item reveal">
+                    <i class="fas fa-spa amenity-icon"></i>
+                    <h4>Wellness Sanctuary</h4>
+                    <p>Premium spa experiences.</p>
+                </div>
+                <div class="amenity-item reveal">
+                    <i class="fas fa-graduation-cap amenity-icon"></i>
+                    <h4>Private Schools</h4>
+                    <p>Global education standard.</p>
+                </div>
+                <div class="amenity-item reveal">
+                    <i class="fas fa-golf-ball amenity-icon"></i>
+                    <h4>Golf Resort</h4>
+                    <p>Championship facilities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Lifestyle Carousel -->
+    <section class="section-padding lifestyle-section" id="lifestyle">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="text-gold" style="letter-spacing: 2px; font-size: 0.9rem;">EXPERIENCES</span>
+                <h2>The Rolls Royce Lifestyle</h2>
+                <div class="line"></div>
+            </div>
+            
+            <div class="lifestyle-carousel-container reveal">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-item">
+                        <img src="https://picsum.photos/seed/spa/400/600" alt="Wellness">
+                        <div class="carousel-caption">
+                            <h4>Wellness</h4>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://picsum.photos/seed/food/400/600" alt="Dining">
+                        <div class="carousel-caption">
+                            <h4>Fine Dining</h4>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://picsum.photos/seed/fashion/400/600" alt="Shopping">
+                        <div class="carousel-caption">
+                            <h4>Shopping</h4>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://picsum.photos/seed/golf/400/600" alt="Recreation">
+                        <div class="carousel-caption">
+                            <h4>Recreation</h4>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://picsum.photos/seed/party/400/600" alt="Entertainment">
+                        <div class="carousel-caption">
+                            <h4>Entertainment</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-nav">
+                    <div class="nav-arrow" id="prevBtn"><i class="fas fa-chevron-left"></i></div>
+                    <div class="nav-arrow" id="nextBtn"><i class="fas fa-chevron-right"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Security -->
+    <section class="security-section">
+        <div class="dark-overlay">
+            <div class="container">
+                <div class="section-header" style="text-align: center;">
+                    <h2>Peace of Mind Without Compromise</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-box reveal">
+                        <i class="fas fa-eye"></i>
+                        <h4>AI Monitoring</h4>
+                    </div>
+                    <div class="feature-box reveal">
+                        <i class="fas fa-fingerprint"></i>
+                        <h4>Biometric Access</h4>
+                    </div>
+                    <div class="feature-box reveal">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Executive Protection</h4>
+                    </div>
+                    <div class="feature-box reveal">
+                        <i class="fas fa-ambulance"></i>
+                        <h4>Emergency Response</h4>
+                    </div>
+                    <div class="feature-box reveal">
+                        <i class="fas fa-lock"></i>
+                        <h4>Cybersecurity</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Sustainability -->
+    <section class="section-padding sust-section">
+        <div class="container">
+            <div class="section-header reveal" style="text-align: center;">
+                <span class="text-gold" style="letter-spacing: 2px; font-size: 0.9rem;">INNOVATION</span>
+                <h2>Sustainability & Future</h2>
+                <div class="line"></div>
+            </div>
+            <div class="sust-grid">
+                <div class="sust-card reveal">
+                    <h3>Smart Energy</h3>
+                    <p>100% renewable energy integration across the entire estate grid.</p>
+                </div>
+                <div class="sust-card reveal">
+                    <h3>Water Recycling</h3>
+                    <p>Advanced greywater systems ensuring zero waste and lush landscapes.</p>
+                </div>
+                <div class="sust-card reveal">
+                    <h3>Autonomous Transport</h3>
+                    <p>Self-driving luxury pods for seamless internal travel.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 8: Testimonials -->
+    <section class="section-padding testimonials-section">
+        <div class="container">
+            <div class="quote-slider" id="quoteSlider">
+                <div class="quote-card active">
+                    <p class="quote-text">"An unparalleled residential experience. The attention to detail is simply breathtaking."</p>
+                    <p class="quote-author">- Global Investor</p>
+                </div>
+                <div class="quote-card">
+                    <p class="quote-text">"The future of luxury living. Rolls Royce Estate has set a standard that will be impossible to match."</p>
+                    <p class="quote-author">- Business Leader</p>
+                </div>
+                <div class="quote-card">
+                    <p class="quote-text">"A destination unlike any other. It feels less like a home and more like a kingdom."</p>
+                    <p class="quote-author">- International Entrepreneur</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 9: Investment -->
+    <section class="investment-panel reveal" id="investment">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Own a Piece of the Future</h2>
+            <p style="color: #ccc; max-width: 700px; margin: 0 auto 40px;">Join one of the most ambitious luxury developments ever created and secure your place among the world's most distinguished community.</p>
+            <button class="btn btn-primary" onclick="showToast('Investment Package Downloaded.')">Explore Opportunities</button>
+        </div>
+    </section>
+
+    <!-- Section 10: Global Locations -->
+    <section class="section-padding" style="background: var(--color-bg-obsidian);">
+        <div class="container">
+            <div class="section-header reveal" style="text-align: center;">
+                <h2>Global Presence</h2>
+                <div class="line"></div>
+            </div>
+            <div class="global-locations-list reveal">
+                <div class="location-item"><h4>London</h4><div class="dot"></div></div>
+                <div class="location-item"><h4>Dubai</h4><div class="dot"></div></div>
+                <div class="location-item"><h4>Singapore</h4><div class="dot"></div></div>
+                <div class="location-item"><h4>New York</h4><div class="dot"></div></div>
+                <div class="location-item"><h4>Paris</h4><div class="dot"></div></div>
+                <div class="location-item"><h4>Monaco</h4><div class="dot"></div></div>
+                <div class="location-item"><h4>Nairobi</h4><div class="dot"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Call to Action -->
+    <section class="final-cta" id="contact">
+        <div class="final-overlay"></div>
+        <div class="container cta-content reveal">
+            <span class="text-gold" style="letter-spacing: 4px;">THE JOURNEY BEGINS</span>
+            <h2>Begin Your Legacy</h2>
+            <p style="font-size: 1.2rem; color: #ddd; max-width: 800px; margin: 0 auto;">Experience the highest standard of luxury, privacy, security, and prestige ever assembled within a single destination.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="showToast('Tour Scheduled Successfully.')">Schedule Private Tour</button>
+                <button class="btn btn-outline" onclick="showToast('Connecting to Concierge...')">Contact Concierge</button>
+                <button class="btn btn-outline" onclick="showToast('Brochure Downloaded.')">Download Brochure</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Col 1 -->
+                <div class="footer-col">
+                    <h5>ROLLS ROYCE ESTATE</h5>
+                    <ul>
+                        <li><a href="#">About The Estate</a></li>
+                        <li><a href="#">Vision</a></li>
+                        <li><a href="#">Leadership</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <!-- Col 2 -->
+                <div class="footer-col">
+                    <h5>RESIDENCES</h5>
+                    <ul>
+                        <li><a href="#">Mansions</a></li>
+                        <li><a href="#">Villas</a></li>
+                        <li><a href="#">Penthouses</a></li>
+                        <li><a href="#">Estates</a></li>
+                        <li><a href="#">Availability</a></li>
+                    </ul>
+                </div>
+                <!-- Col 3 -->
+                <div class="footer-col">
+                    <h5>LIFESTYLE</h5>
+                    <ul>
+                        <li><a href="#">Wellness</a></li>
+                        <li><a href="#">Dining</a></li>
+                        <li><a href="#">Marina</a></li>
+                        <li><a href="#">Golf</a></li>
+                        <li><a href="#">Events</a></li>
+                    </ul>
+                </div>
+                <!-- Col 4 -->
+                <div class="footer-col">
+                    <h5>INVESTMENT</h5>
+                    <ul>
+                        <li><a href="#">Opportunities</a></li>
+                        <li><a href="#">Investor Relations</a></li>
+                        <li><a href="#">Reports</a></li>
+                        <li><a href="#">Partnerships</a></li>
+                        <li><a href="#">Development</a></li>
+                    </ul>
+                </div>
+                <!-- Col 5 -->
+                <div class="footer-col">
+                    <h5>SUPPORT</h5>
+                    <ul>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Concierge</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Resident Portal</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Social & Bottom -->
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 30px;">
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>ROLLS ROYCE ESTATE - "The Pinnacle of Luxury Living." &copy; 2026 All Rights Reserved.</p>
+                <div class="legal-links">
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Cookie Policy</a>
+                    <a href="#">Accessibility</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Element -->
+    <div class="toast" id="toast">Action Successful</div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* =========================================
+               1. MOBILE MENU TOGGLE
+               ========================================= */
+            const hamburger = document.getElementById('hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+                document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+            });
+
+            // Close menu when clicking a link
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                });
+            });
+
+            /* =========================================
+               2. SCROLL REVEAL ANIMATION
+               ========================================= */
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 150;
+
+                revealElements.forEach((el) => {
+                    const elementTop = el.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        el.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', revealOnScroll);
+            // Trigger once on load
+            revealOnScroll();
+
+            /* =========================================
+               3. NUMBER COUNTER ANIMATION
+               ========================================= */
+            const stats = document.querySelectorAll('.stat-item h3');
+            let started = false; // Function flag
+
+            const startCount = (el) => {
+                const target = +el.getAttribute('data-target');
+                const speed = 200; // The lower the slower
+                const increment = target / speed;
+
+                const updateCount = () => {
+                    const count = +el.innerText;
+                    if (count < target) {
+                        el.innerText = Math.ceil(count + increment);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        el.innerText = target + (target > 100 ? "+" : "");
+                    }
+                };
+                updateCount();
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting && !started) {
+                    stats.forEach((stat) => startCount(stat));
+                    started = true;
+                }
+            });
+
+            observer.observe(document.querySelector('.trust-indicators'));
+
+            /* =========================================
+               4. LIFESTYLE CAROUSEL
+               ========================================= */
+            const track = document.getElementById('carouselTrack');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            nextBtn.addEventListener('click', () => {
+                track.scrollBy({ left: 370, behavior: 'smooth' });
+            });
+
+            prevBtn.addEventListener('click', () => {
+                track.scrollBy({ left: -370, behavior: 'smooth' });
+            });
+
+            /* =========================================
+               5. TESTIMONIAL SLIDER
+               ========================================= */
+            const slides = document.querySelectorAll('.quote-card');
+            let currentSlide = 0;
+
+            const nextSlide = () => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            };
+
+            // Auto advance testimonials every 5 seconds
+            setInterval(nextSlide, 5000);
+
+            /* =========================================
+               6. TOAST NOTIFICATION SYSTEM
+               ========================================= */
+            window.showToast = function(message) {
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            };
+        });
+    </script>
+</body>
+</html>
